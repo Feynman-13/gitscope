@@ -128,6 +128,36 @@ test('analyze handles missing files, binary files and max-files', () => {
   }
 });
 
+test('analyze skips paths matched by exclude globs', () => {
+  const repo = createRepo();
+  try {
+    repo.commit({
+      'src/main.js': 'const a = 1;\n',
+      'node_modules/left-pad/index.js': 'module.exports = 1;\n',
+      'dist/app.js': 'console.log(1);\n',
+      'package-lock.json': '{}\n',
+      'src/generated/api.js': 'export const api = 1;\n',
+    }, 'initial commit');
+
+    const report = reportFor(repo, {
+      exclude: ['node_modules', 'dist/**', 'package-lock.json', '*/generated/*.js'],
+    });
+
+    assert.deepEqual(report.files.map((file) => file.path), ['src/main.js']);
+    assert.equal(report.summary.files, 1);
+    assert.equal(report.summary.analyzedFiles, 1);
+    assert.equal(report.meta.truncated, false);
+    assert.ok(report.hotspots.every((hotspot) => hotspot.path === 'src/main.js'));
+    assert.deepEqual(report.languages.map((language) => language.name), ['JavaScript']);
+
+    const untouched = reportFor(repo);
+    assert.equal(untouched.summary.files, 5);
+    assert.equal(untouched.files.length, 5);
+  } finally {
+    repo.cleanup();
+  }
+});
+
 test('language and line helpers cover special cases', () => {
   assert.equal(languageFor('Dockerfile'), 'Dockerfile');
   assert.equal(languageFor('Makefile'), 'Makefile');

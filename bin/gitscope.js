@@ -45,6 +45,7 @@ function parseArgs(argv) {
     theme: 'dark',
     since: 90,
     maxFiles: 5000,
+    exclude: [],
     open: false,
     help: false,
     version: false,
@@ -103,6 +104,10 @@ function parseArgs(argv) {
     } else if (flag === '--max-files') {
       const taken = takeValue(argv, i, flag, inlineValue);
       options.maxFiles = positiveInteger(taken.value, '--max-files');
+      i = taken.next - 1;
+    } else if (flag === '--exclude') {
+      const taken = takeValue(argv, i, flag, inlineValue);
+      options.exclude.push(taken.value);
       i = taken.next - 1;
     } else if (flag === '--open') {
       if (inlineValue !== undefined) throw new UsageError('--open does not take a value.');

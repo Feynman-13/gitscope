@@ -62,10 +62,34 @@ test('CLI supports help, version and default output path', () => {
   }
 });
 
+test('CLI applies repeatable --exclude flags', () => {
+  const repo = createRepo('gitscope cli exclude-');
+  try {
+    repo.commit({
+      'src/app.js': 'const answer = 42;\n',
+      'dist/app.js': 'const bundled = 1;\n',
+      'package-lock.json': '{}\n',
+    }, 'initial commit');
+    const out = path.join(repo.dir, 'report.html');
+    const json = path.join(repo.dir, 'stats.json');
+    const result = cli([
+      repo.dir, '-o', out, '--json', json,
+      '--exclude', 'dist', '--exclude=package-lock.json',
+    ], repo.dir);
+
+    assert.equal(result.status, 0, result.stderr);
+    const stats = JSON.parse(fs.readFileSync(json, 'utf8'));
+    assert.deepEqual(stats.files.map((file) => file.path), ['src/app.js']);
+    assert.equal(stats.summary.files, 1);
+  } finally {
+    repo.cleanup();
+  }
+});
+
 test('CLI returns 1 for usage errors', () => {
   const nonRepo = createNonRepo();
   try {
-    for (const args of [['--nope'], ['--theme', 'blue'], ['--since', 'abc'], ['--max-files', '0'], ['--output'], ['a', 'b']]) {
+    for (const args of [['--nope'], ['--theme', 'blue'], ['--since', 'abc'], ['--max-files', '0'], ['--output'], ['--exclude'], ['a', 'b']]) {
       const result = cli(args, nonRepo.dir);
       assert.equal(result.status, 1, `args ${args.join(' ')} should fail with 1: ${result.stderr}`);
       assert.match(result.stderr, /gitscope:/);
