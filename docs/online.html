@@ -810,6 +810,18 @@
     resizeTimer = setTimeout(function () { renderTreemap(lastTree); }, 180);
   });
 
+  // Shared links such as online.html?repo=owner/name open straight into a map.
+  (function applySharedRepo() {
+    try {
+      var shared = new URLSearchParams(window.location.search).get('repo');
+      if (!shared) return;
+      var parsed = normalizeRepo(shared);
+      if (!parsed) return;
+      input.value = parsed.label;
+      start(parsed.label);
+    } catch (error) { /* ignore malformed shared links */ }
+  })();
+
 })();
 </script>
 </body>
