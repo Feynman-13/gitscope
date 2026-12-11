@@ -24,7 +24,12 @@ jobs:
           node-version: 22
 
       - name: Generate HTML report and share poster
-        run: node bin/gitscope.js . -o gitscope-report.html --poster gitscope-poster.svg
+        id: map
+        uses: ./
+        with:
+          repo-path: .
+          output: gitscope-report.html
+          poster: gitscope-poster.svg
 
       - name: Upload report and poster
         uses: actions/upload-artifact@v4
