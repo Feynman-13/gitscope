@@ -9,7 +9,26 @@ are work in progress and may change before release.
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- An online quick look at `docs/online.html`: map any public GitHub repository
+  in the browser with no backend, including language bars, a 52-week commit
+  chart, top contributors, and a byte-sized file treemap. Shared links use
+  `?repo=owner/name`.
+- A composable GitHub Action (`action.yml`) so any repository can generate its
+  own map in CI with `uses: Feynman-13/gitscope@v1`.
+- A small embeddable badge (`assets/badge.svg`) for READMEs.
+- A published sample report of GitScope mapping its own repository.
+
+## [1.0.1] - 2026-12-12
+
+### Added
+
+- Composite GitHub Action with configurable paths and report/poster/JSON outputs.
+
+### Fixed
+
+- Corrected the documented default of `--max-files` to `5000`.
 
 ## [1.0.0] - 2026-12-12
 
@@ -44,5 +63,6 @@ First public release.
 - Documentation: README, landing page, contributing guide, code of conduct,
   security policy, and honest launch/sharing notes.
 
-[Unreleased]: https://github.com/Feynman-13/gitscope/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Feynman-13/gitscope/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/Feynman-13/gitscope/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Feynman-13/gitscope/releases/tag/v1.0.0
