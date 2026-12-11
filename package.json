@@ -1,0 +1,39 @@
+{
+  "name": "gitscope",
+  "version": "1.0.0",
+  "description": "See your codebase at a glance. One command turns any git repository into a beautiful, interactive, shareable HTML map.",
+  "main": "index.js",
+  "bin": {
+    "gitscope": "bin/gitscope.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "demo": "node bin/gitscope.js . -o demo/report.html --poster demo/poster.svg",
+    "lint": "node --check index.js && node --check bin/gitscope.js && node --check bin/cli-help.js && node --check lib/git.js && node --check lib/analyze.js && node --check lib/render.js && node --check lib/poster.js"
+  },
+  "keywords": [
+    "git",
+    "repository",
+    "visualization",
+    "codebase",
+    "report",
+    "offline",
+    "zero-dependencies",
+    "cli"
+  ],
+  "author": "Feynman-13",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Feynman-13/gitscope.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Feynman-13/gitscope/issues"
+  },
+  "homepage": "https://feynman-13.github.io/gitscope/",
+  "dependencies": {},
+  "devDependencies": {}
+}

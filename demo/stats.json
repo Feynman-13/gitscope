@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "repoName": "aurora-notes",
+    "repoPath": "C:\\Users\\Feynm\\AppData\\Local\\Temp\\gitscope-demo\\aurora-notes",
+    "generatedAt": "2026-12-11T16:26:10.968Z",
+    "sinceDays": 90,
+    "maxFiles": 5000,
+    "truncated": false,
+    "totalTrackedFiles": 8
+  },
+  "summary": {
+    "commits": 7,
+    "files": 8,
+    "analyzedFiles": 8,
+    "lines": 43,
+    "contributors": 2,
+    "languages": 7,
+    "churn": 43
+  },
+  "languages": [
+    {
+      "name": "JSX",
+      "files": 1,
+      "lines": 12,
+      "color": "#61dafb",
+      "percent": 27.9
+    },
+    {
+      "name": "Markdown",
+      "files": 2,
+      "lines": 11,
+      "color": "#9b8cff",
+      "percent": 25.6
+    },
+    {
+      "name": "Go",
+      "files": 1,
+      "lines": 7,
+      "color": "#5ed3c6",
+      "percent": 16.3
+    },
+    {
+      "name": "Python",
+      "files": 1,
+      "lines": 6,
+      "color": "#5fa8d3",
+      "percent": 14
+    },
+    {
+      "name": "CSS",
+      "files": 1,
+      "lines": 3,
+      "color": "#b07bff",
+      "percent": 7
+    },
+    {
+      "name": "JavaScript",
+      "files": 1,
+      "lines": 3,
+      "color": "#e7c628",
+      "percent": 7
+    },
+    {
+      "name": "JSON",
+      "files": 1,
+      "lines": 1,
+      "color": "#a3b1c6",
+      "percent": 2.3
+    }
+  ],
+  "files": [
+    {
+      "path": "src/NoteList.jsx",
+      "lines": 12,
+      "churn": 12,
+      "commits": 3,
+      "language": "JSX",
+      "binary": false,
+      "missing": false,
+      "color": "#61dafb"
+    },
+    {
+      "path": "cmd/sync/main.go",
+      "lines": 7,
+      "churn": 7,
+      "commits": 1,
+      "language": "Go",
+      "binary": false,
+      "missing": false,
+      "color": "#5ed3c6"
+    },
+    {
+      "path": "docs/api.md",
+      "lines": 7,
+      "churn": 7,
+      "commits": 1,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "src/summarize.py",
+      "lines": 6,
+      "churn": 6,
+      "commits": 1,
+      "language": "Python",
+      "binary": false,
+      "missing": false,
+      "color": "#5fa8d3"
+    },
+    {
+      "path": "README.md",
+      "lines": 4,
+      "churn": 4,
+      "commits": 1,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "src/styles.css",
+      "lines": 3,
+      "churn": 3,
+      "commits": 1,
+      "language": "CSS",
+      "binary": false,
+      "missing": false,
+      "color": "#b07bff"
+    },
+    {
+      "path": "tests/notes.test.js",
+      "lines": 3,
+      "churn": 3,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "package.json",
+      "lines": 1,
+      "churn": 1,
+      "commits": 1,
+      "language": "JSON",
+      "binary": false,
+      "missing": false,
+      "color": "#a3b1c6"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Ada Lovelace",
+      "email": "ada@example.com",
+      "commits": 5,
+      "initials": "AL",
+      "files": 6
+    },
+    {
+      "name": "Grace Hopper",
+      "email": "grace@example.com",
+      "commits": 2,
+      "initials": "GH",
+      "files": 2
+    }
+  ],
+  "timeline": [
+    {
+      "month": "2024-08",
+      "label": "Aug 2024",
+      "commits": 0
+    },
+    {
+      "month": "2024-09",
+      "label": "Sep 2024",
+      "commits": 0
+    },
+    {
+      "month": "2024-10",
+      "label": "Oct 2024",
+      "commits": 0
+    },
+    {
+      "month": "2024-11",
+      "label": "Nov 2024",
+      "commits": 0
+    },
+    {
+      "month": "2024-12",
+      "label": "Dec 2024",
+      "commits": 0
+    },
+    {
+      "month": "2025-01",
+      "label": "Jan 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-02",
+      "label": "Feb 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-03",
+      "label": "Mar 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-04",
+      "label": "Apr 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-05",
+      "label": "May 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-06",
+      "label": "Jun 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-07",
+      "label": "Jul 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-08",
+      "label": "Aug 2025",
+      "commits": 1
+    },
+    {
+      "month": "2025-09",
+      "label": "Sep 2025",
+      "commits": 1
+    },
+    {
+      "month": "2025-10",
+      "label": "Oct 2025",
+      "commits": 1
+    },
+    {
+      "month": "2025-11",
+      "label": "Nov 2025",
+      "commits": 1
+    },
+    {
+      "month": "2025-12",
+      "label": "Dec 2025",
+      "commits": 1
+    },
+    {
+      "month": "2026-01",
+      "label": "Jan 2026",
+      "commits": 2
+    }
+  ],
+  "hotspots": [],
+  "dependencies": [
+    {
+      "ecosystem": "npm",
+      "source": "package.json",
+      "items": [
+        {
+          "name": " zod",
+          "version": "^3.24.0",
+          "scope": "runtime"
+        },
+        {
+          "name": "react",
+          "version": "^19.0.0",
+          "scope": "runtime"
+        },
+        {
+          "name": "vite",
+          "version": "^6.0.0",
+          "scope": "runtime"
+        }
+      ]
+    }
+  ]
+}

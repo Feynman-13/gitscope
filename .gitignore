@@ -1,0 +1,38 @@
+# Dependencies (GitScope itself has none, but local installs may create this)
+node_modules/
+
+# Generated reports, posters, and exports (the tracked demo/ is intentional)
+/gitscope-report.html
+/report.html
+/poster.svg
+/stats.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test / coverage output
+coverage/
+.nyc_output/
+
+# OS junk
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editor / IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
