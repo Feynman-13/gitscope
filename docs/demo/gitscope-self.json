@@ -1,0 +1,776 @@
+{
+  "meta": {
+    "repoName": "做梦",
+    "repoPath": "D:\\做梦",
+    "generatedAt": "2026-12-11T16:38:24.898Z",
+    "sinceDays": 90,
+    "maxFiles": 5000,
+    "truncated": false,
+    "totalTrackedFiles": 52
+  },
+  "summary": {
+    "commits": 10,
+    "files": 52,
+    "analyzedFiles": 52,
+    "lines": 7905,
+    "contributors": 1,
+    "languages": 8,
+    "churn": 7915
+  },
+  "languages": [
+    {
+      "name": "HTML",
+      "files": 4,
+      "lines": 2960,
+      "color": "#ff7a59",
+      "percent": 37.4
+    },
+    {
+      "name": "JavaScript",
+      "files": 13,
+      "lines": 2340,
+      "color": "#e7c628",
+      "percent": 29.6
+    },
+    {
+      "name": "Markdown",
+      "files": 9,
+      "lines": 918,
+      "color": "#9b8cff",
+      "percent": 11.6
+    },
+    {
+      "name": "XML",
+      "files": 10,
+      "lines": 738,
+      "color": "#d0a86b",
+      "percent": 9.3
+    },
+    {
+      "name": "JSON",
+      "files": 3,
+      "lines": 609,
+      "color": "#a3b1c6",
+      "percent": 7.7
+    },
+    {
+      "name": "YAML",
+      "files": 6,
+      "lines": 281,
+      "color": "#e0b96b",
+      "percent": 3.6
+    },
+    {
+      "name": "Git Ignore",
+      "files": 1,
+      "lines": 38,
+      "color": "#94a3b8",
+      "percent": 0.5
+    },
+    {
+      "name": "Other",
+      "files": 6,
+      "lines": 21,
+      "color": "#94a3b8",
+      "percent": 0.3
+    }
+  ],
+  "files": [
+    {
+      "path": "demo/report.html",
+      "lines": 884,
+      "churn": 884,
+      "commits": 1,
+      "language": "HTML",
+      "binary": false,
+      "missing": false,
+      "color": "#ff7a59"
+    },
+    {
+      "path": "docs/demo/report.html",
+      "lines": 884,
+      "churn": 884,
+      "commits": 1,
+      "language": "HTML",
+      "binary": false,
+      "missing": false,
+      "color": "#ff7a59"
+    },
+    {
+      "path": "docs/online.html",
+      "lines": 835,
+      "churn": 835,
+      "commits": 3,
+      "language": "HTML",
+      "binary": false,
+      "missing": false,
+      "color": "#ff7a59"
+    },
+    {
+      "path": "lib/render.js",
+      "lines": 649,
+      "churn": 649,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "lib/analyze.js",
+      "lines": 491,
+      "churn": 491,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "docs/index.html",
+      "lines": 357,
+      "churn": 361,
+      "commits": 3,
+      "language": "HTML",
+      "binary": false,
+      "missing": false,
+      "color": "#ff7a59"
+    },
+    {
+      "path": "docs/LAUNCH.md",
+      "lines": 305,
+      "churn": 305,
+      "commits": 1,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "demo/stats.json",
+      "lines": 285,
+      "churn": 285,
+      "commits": 1,
+      "language": "JSON",
+      "binary": false,
+      "missing": false,
+      "color": "#a3b1c6"
+    },
+    {
+      "path": "docs/demo/stats.json",
+      "lines": 285,
+      "churn": 285,
+      "commits": 1,
+      "language": "JSON",
+      "binary": false,
+      "missing": false,
+      "color": "#a3b1c6"
+    },
+    {
+      "path": "lib/git.js",
+      "lines": 262,
+      "churn": 262,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "bin/gitscope.js",
+      "lines": 184,
+      "churn": 184,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "assets/screenshot.svg",
+      "lines": 178,
+      "churn": 178,
+      "commits": 1,
+      "language": "XML",
+      "binary": false,
+      "missing": false,
+      "color": "#d0a86b"
+    },
+    {
+      "path": "docs/assets/screenshot.svg",
+      "lines": 178,
+      "churn": 178,
+      "commits": 1,
+      "language": "XML",
+      "binary": false,
+      "missing": false,
+      "color": "#d0a86b"
+    },
+    {
+      "path": "README.md",
+      "lines": 165,
+      "churn": 169,
+      "commits": 3,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "tests/analyze.test.js",
+      "lines": 139,
+      "churn": 139,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "lib/poster.js",
+      "lines": 136,
+      "churn": 136,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "lines": 129,
+      "churn": 129,
+      "commits": 1,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "lines": 115,
+      "churn": 115,
+      "commits": 1,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "tests/git.test.js",
+      "lines": 101,
+      "churn": 101,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "tests/cli.test.js",
+      "lines": 88,
+      "churn": 88,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "demo/poster.svg",
+      "lines": 80,
+      "churn": 80,
+      "commits": 1,
+      "language": "XML",
+      "binary": false,
+      "missing": false,
+      "color": "#d0a86b"
+    },
+    {
+      "path": "docs/demo/poster.svg",
+      "lines": 80,
+      "churn": 80,
+      "commits": 1,
+      "language": "XML",
+      "binary": false,
+      "missing": false,
+      "color": "#d0a86b"
+    },
+    {
+      "path": "tests/helpers.js",
+      "lines": 78,
+      "churn": 78,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "action.yml",
+      "lines": 73,
+      "churn": 73,
+      "commits": 1,
+      "language": "YAML",
+      "binary": false,
+      "missing": false,
+      "color": "#e0b96b"
+    },
+    {
+      "path": "assets/banner.svg",
+      "lines": 68,
+      "churn": 68,
+      "commits": 1,
+      "language": "XML",
+      "binary": false,
+      "missing": false,
+      "color": "#d0a86b"
+    },
+    {
+      "path": "docs/assets/banner.svg",
+      "lines": 68,
+      "churn": 68,
+      "commits": 1,
+      "language": "XML",
+      "binary": false,
+      "missing": false,
+      "color": "#d0a86b"
+    },
+    {
+      "path": "examples/README.md",
+      "lines": 65,
+      "churn": 65,
+      "commits": 1,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "tests/render.test.js",
+      "lines": 62,
+      "churn": 62,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "lines": 58,
+      "churn": 58,
+      "commits": 1,
+      "language": "YAML",
+      "binary": false,
+      "missing": false,
+      "color": "#e0b96b"
+    },
+    {
+      "path": "tests/poster.test.js",
+      "lines": 56,
+      "churn": 56,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "index.js",
+      "lines": 55,
+      "churn": 55,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "SECURITY.md",
+      "lines": 53,
+      "churn": 53,
+      "commits": 1,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "lines": 48,
+      "churn": 48,
+      "commits": 1,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "lines": 46,
+      "churn": 46,
+      "commits": 1,
+      "language": "YAML",
+      "binary": false,
+      "missing": false,
+      "color": "#e0b96b"
+    },
+    {
+      "path": ".github/workflows/gitscope.yml",
+      "lines": 41,
+      "churn": 43,
+      "commits": 2,
+      "language": "YAML",
+      "binary": false,
+      "missing": false,
+      "color": "#e0b96b"
+    },
+    {
+      "path": "bin/cli-help.js",
+      "lines": 39,
+      "churn": 39,
+      "commits": 1,
+      "language": "JavaScript",
+      "binary": false,
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "package.json",
+      "lines": 39,
+      "churn": 39,
+      "commits": 1,
+      "language": "JSON",
+      "binary": false,
+      "missing": false,
+      "color": "#a3b1c6"
+    },
+    {
+      "path": ".gitignore",
+      "lines": 38,
+      "churn": 38,
+      "commits": 1,
+      "language": "Git Ignore",
+      "binary": false,
+      "missing": false,
+      "color": "#94a3b8"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "lines": 33,
+      "churn": 33,
+      "commits": 1,
+      "language": "YAML",
+      "binary": false,
+      "missing": false,
+      "color": "#e0b96b"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "lines": 30,
+      "churn": 30,
+      "commits": 1,
+      "language": "YAML",
+      "binary": false,
+      "missing": false,
+      "color": "#e0b96b"
+    },
+    {
+      "path": "assets/logo.svg",
+      "lines": 29,
+      "churn": 29,
+      "commits": 1,
+      "language": "XML",
+      "binary": false,
+      "missing": false,
+      "color": "#d0a86b"
+    },
+    {
+      "path": "docs/assets/logo.svg",
+      "lines": 29,
+      "churn": 29,
+      "commits": 1,
+      "language": "XML",
+      "binary": false,
+      "missing": false,
+      "color": "#d0a86b"
+    },
+    {
+      "path": "LICENSE",
+      "lines": 21,
+      "churn": 21,
+      "commits": 1,
+      "language": "Other",
+      "binary": false,
+      "missing": false,
+      "color": "#94a3b8"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "lines": 19,
+      "churn": 19,
+      "commits": 1,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "demo/README.md",
+      "lines": 19,
+      "churn": 19,
+      "commits": 1,
+      "language": "Markdown",
+      "binary": false,
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "assets/badge.svg",
+      "lines": 14,
+      "churn": 14,
+      "commits": 1,
+      "language": "XML",
+      "binary": false,
+      "missing": false,
+      "color": "#d0a86b"
+    },
+    {
+      "path": "docs/assets/badge.svg",
+      "lines": 14,
+      "churn": 14,
+      "commits": 1,
+      "language": "XML",
+      "binary": false,
+      "missing": false,
+      "color": "#d0a86b"
+    },
+    {
+      "path": "assets/poster-preview.png",
+      "lines": 0,
+      "churn": 0,
+      "commits": 1,
+      "language": "Other",
+      "binary": true,
+      "missing": false,
+      "color": "#94a3b8"
+    },
+    {
+      "path": "assets/screenshot.png",
+      "lines": 0,
+      "churn": 0,
+      "commits": 1,
+      "language": "Other",
+      "binary": true,
+      "missing": false,
+      "color": "#94a3b8"
+    },
+    {
+      "path": "docs/.nojekyll",
+      "lines": 0,
+      "churn": 0,
+      "commits": 1,
+      "language": "Other",
+      "binary": false,
+      "missing": false,
+      "color": "#94a3b8"
+    },
+    {
+      "path": "docs/assets/poster-preview.png",
+      "lines": 0,
+      "churn": 0,
+      "commits": 1,
+      "language": "Other",
+      "binary": true,
+      "missing": false,
+      "color": "#94a3b8"
+    },
+    {
+      "path": "docs/assets/screenshot.png",
+      "lines": 0,
+      "churn": 0,
+      "commits": 1,
+      "language": "Other",
+      "binary": true,
+      "missing": false,
+      "color": "#94a3b8"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Feynman-13",
+      "email": "feynman-13@users.noreply.github.com",
+      "commits": 10,
+      "initials": "FE",
+      "files": 52
+    }
+  ],
+  "timeline": [
+    {
+      "month": "2025-07",
+      "label": "Jul 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-08",
+      "label": "Aug 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-09",
+      "label": "Sep 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-10",
+      "label": "Oct 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-11",
+      "label": "Nov 2025",
+      "commits": 0
+    },
+    {
+      "month": "2025-12",
+      "label": "Dec 2025",
+      "commits": 0
+    },
+    {
+      "month": "2026-01",
+      "label": "Jan 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-02",
+      "label": "Feb 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-03",
+      "label": "Mar 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-04",
+      "label": "Apr 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-05",
+      "label": "May 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-06",
+      "label": "Jun 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-07",
+      "label": "Jul 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-08",
+      "label": "Aug 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-09",
+      "label": "Sep 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-10",
+      "label": "Oct 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-11",
+      "label": "Nov 2026",
+      "commits": 0
+    },
+    {
+      "month": "2026-12",
+      "label": "Dec 2026",
+      "commits": 10
+    }
+  ],
+  "hotspots": [
+    {
+      "path": "demo/report.html",
+      "changes": 884,
+      "commits": 1,
+      "lines": 884,
+      "language": "HTML",
+      "missing": false,
+      "color": "#ff7a59"
+    },
+    {
+      "path": "docs/demo/report.html",
+      "changes": 884,
+      "commits": 1,
+      "lines": 884,
+      "language": "HTML",
+      "missing": false,
+      "color": "#ff7a59"
+    },
+    {
+      "path": "docs/online.html",
+      "changes": 835,
+      "commits": 3,
+      "lines": 835,
+      "language": "HTML",
+      "missing": false,
+      "color": "#ff7a59"
+    },
+    {
+      "path": "lib/render.js",
+      "changes": 649,
+      "commits": 1,
+      "lines": 649,
+      "language": "JavaScript",
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "lib/analyze.js",
+      "changes": 491,
+      "commits": 1,
+      "lines": 491,
+      "language": "JavaScript",
+      "missing": false,
+      "color": "#e7c628"
+    },
+    {
+      "path": "docs/index.html",
+      "changes": 361,
+      "commits": 3,
+      "lines": 357,
+      "language": "HTML",
+      "missing": false,
+      "color": "#ff7a59"
+    },
+    {
+      "path": "docs/LAUNCH.md",
+      "changes": 305,
+      "commits": 1,
+      "lines": 305,
+      "language": "Markdown",
+      "missing": false,
+      "color": "#9b8cff"
+    },
+    {
+      "path": "demo/stats.json",
+      "changes": 285,
+      "commits": 1,
+      "lines": 285,
+      "language": "JSON",
+      "missing": false,
+      "color": "#a3b1c6"
+    }
+  ],
+  "dependencies": []
+}

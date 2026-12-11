@@ -498,6 +498,13 @@
     branch.appendChild(document.createTextNode('default branch: '));
     branch.appendChild(node('b', null, meta.default_branch || 'unknown'));
     top.appendChild(branch);
+
+    var share = node('button', 'copy', 'Copy share link');
+    share.type = 'button';
+    share.setAttribute('aria-label', 'Copy a link to this repository quick look');
+    share.setAttribute('data-copy', window.location.href.split('?')[0] + '?repo=' + repo.label);
+    share.addEventListener('click', function () { copyText(share.getAttribute('data-copy') || '', share); });
+    top.appendChild(share);
     repoCard.appendChild(top);
 
     if (meta.size === 0) {

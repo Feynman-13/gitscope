@@ -131,7 +131,7 @@ The Action writes the report path to its `report` output, so you can publish the
 
 ## Learn more
 
-- [Live landing page](docs/index.html), a [sample report](demo/report.html), and an [online quick look](docs/online.html) that maps any public GitHub repo in your browser.
+- [Live landing page](docs/index.html), a [sample report](demo/report.html), the [project mapped by itself](docs/demo/gitscope-self.html), and an [online quick look](docs/online.html) that maps any public GitHub repo in your browser.
 - [Spanish README](docs/i18n/README.es.md)
 - [Japanese README](docs/i18n/README.ja.md)
 - [Contributing guide](CONTRIBUTING.md) — bugs, ideas, and pull requests welcome.
