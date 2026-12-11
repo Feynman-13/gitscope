@@ -1,0 +1,73 @@
+name: GitScope
+description: Turn any git repository into a self-contained, interactive HTML map — and an optional share poster.
+author: Feynman-13
+
+branding:
+  icon: eye
+  color: indigo
+
+inputs:
+  repo-path:
+    description: Path to the git repository to analyze (relative to the workspace).
+    required: false
+    default: '.'
+  output:
+    description: Where to write the self-contained HTML report.
+    required: false
+    default: 'gitscope-report.html'
+  poster:
+    description: Optional path for a 1200x630 SVG share poster. Leave empty to skip.
+    required: false
+    default: ''
+  json:
+    description: Optional path for raw analysis JSON. Leave empty to skip.
+    required: false
+    default: ''
+  theme:
+    description: Starting report theme — dark or light.
+    required: false
+    default: 'dark'
+  since:
+    description: Look-back window in days for hotspot detection.
+    required: false
+    default: '90'
+  max-files:
+    description: Maximum number of files to analyze in large repositories.
+    required: false
+    default: '5000'
+
+outputs:
+  report:
+    description: Path of the generated HTML report.
+    value: ${{ steps.generate.outputs.report }}
+  poster:
+    description: Path of the generated SVG poster, if requested.
+    value: ${{ steps.generate.outputs.poster }}
+  json:
+    description: Path of the generated JSON stats, if requested.
+    value: ${{ steps.generate.outputs.json }}
+
+runs:
+  using: composite
+  steps:
+    - name: Generate repository map
+      id: generate
+      shell: bash
+      env:
+        REPO_PATH: ${{ inputs.repo-path }}
+        OUTPUT_PATH: ${{ inputs.output }}
+        POSTER_PATH: ${{ inputs.poster }}
+        JSON_PATH: ${{ inputs.json }}
+        THEME: ${{ inputs.theme }}
+        SINCE_DAYS: ${{ inputs.since }}
+        MAX_FILES: ${{ inputs.max-files }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        args=("$REPO_PATH" --output "$OUTPUT_PATH" --theme "$THEME" --since "$SINCE_DAYS" --max-files "$MAX_FILES")
+        if [ -n "$POSTER_PATH" ]; then args+=(--poster "$POSTER_PATH"); fi
+        if [ -n "$JSON_PATH" ]; then args+=(--json "$JSON_PATH"); fi
+        node "${ACTION_PATH//\\//}/bin/gitscope.js" "${args[@]}"
+        echo "report=$OUTPUT_PATH" >> "$GITHUB_OUTPUT"
+        if [ -n "$POSTER_PATH" ]; then echo "poster=$POSTER_PATH" >> "$GITHUB_OUTPUT"; fi
+        if [ -n "$JSON_PATH" ]; then echo "json=$JSON_PATH" >> "$GITHUB_OUTPUT"; fi

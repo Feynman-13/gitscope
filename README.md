@@ -60,7 +60,7 @@ GitScope also handles the awkward cases: empty repos, directories that aren't gi
 | `--json` | `<file>` | — | Also export the raw analysis as JSON |
 | `--theme` | `dark\|light` | `dark` | Starting theme of the report |
 | `--since` | `<days>` | `90` | Look-back window (in days) for hotspots |
-| `--max-files` | `<n>` | *unlimited* | Cap the number of files analyzed in huge repos |
+| `--max-files` | `<n>` | `5000` | Cap the number of files analyzed in huge repos |
 | `--open` | — | off | Open the finished report in your default browser |
 | `-h`, `--help` | — | — | Print usage and exit |
 | `-v`, `--version` | — | — | Print the version and exit |
@@ -97,6 +97,29 @@ The report packs the shape of a repository into one scrollable page:
 - **Code review & planning.** Find hotspots before a refactor. The "most-changed recently" list is a quick way to focus attention where churn is highest.
 - **Documentation.** Drop a current snapshot into your project docs or wiki so readers can orient themselves without cloning anything.
 - **Portfolios & writing.** Show the scale and structure of a project with a clean visual, and share the poster when you publish a write-up.
+
+## Use it as a GitHub Action
+
+The repository ships a composite Action, so your CI can generate a map on every push:
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0 # full history makes the timeline and hotspots meaningful
+- uses: Feynman-13/gitscope@v1
+  with:
+    repo-path: .
+    output: gitscope-report.html
+    poster: gitscope-poster.svg
+- uses: actions/upload-artifact@v4
+  with:
+    name: repository-map
+    path: |
+      gitscope-report.html
+      gitscope-poster.svg
+```
+
+The Action writes the report path to its `report` output, so you can publish the file wherever you like.
 
 ## Learn more
 
