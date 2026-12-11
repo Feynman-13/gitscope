@@ -132,6 +132,8 @@ The Action writes the report path to its `report` output, so you can publish the
 ## Learn more
 
 - [Live landing page](docs/index.html), a [sample report](demo/report.html), and an [online quick look](docs/online.html) that maps any public GitHub repo in your browser.
+- [Spanish README](docs/i18n/README.es.md)
+- [Japanese README](docs/i18n/README.ja.md)
 - [Contributing guide](CONTRIBUTING.md) — bugs, ideas, and pull requests welcome.
 - [Launch & sharing notes](docs/LAUNCH.md) — how we talk about the project honestly.
 - [Security policy](SECURITY.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
