@@ -91,6 +91,14 @@ The report packs the shape of a repository into one scrollable page:
 
 `--poster poster.svg` produces a tidy 1200×630 card with the repo name, headline stats, language bars, and a footer that reads **"Made with GitScope · github.com/Feynman-13/gitscope"**. When you share that image in a blog post, slide deck, or README, the credit travels with it. Anyone curious about how you made it has a direct path back to the project — a natural, opt-in backlink rather than a demand. You control whether to include it, every time.
 
+Prefer a tiny badge for your own README? Use:
+
+```markdown
+[![repository map by GitScope](https://raw.githubusercontent.com/Feynman-13/gitscope/main/assets/badge.svg)](https://github.com/Feynman-13/gitscope)
+```
+
+![Badge preview](assets/badge.svg)
+
 ## Use cases
 
 - **Onboarding.** Hand a new teammate a map of the codebase instead of a wall of links. They'll see the languages, the big files, and who to ask, in five minutes.
@@ -123,7 +131,7 @@ The Action writes the report path to its `report` output, so you can publish the
 
 ## Learn more
 
-- [Live landing page](docs/index.html) and a [sample report](demo/report.html) you can browse right now.
+- [Live landing page](docs/index.html), a [sample report](demo/report.html), and an [online quick look](docs/online.html) that maps any public GitHub repo in your browser.
 - [Contributing guide](CONTRIBUTING.md) — bugs, ideas, and pull requests welcome.
 - [Launch & sharing notes](docs/LAUNCH.md) — how we talk about the project honestly.
 - [Security policy](SECURITY.md) and [Code of Conduct](CODE_OF_CONDUCT.md).

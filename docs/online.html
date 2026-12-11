@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitScope Online — repo quick look</title>
+<meta name="description" content="Map any public GitHub repository in your browser: languages, weekly activity, contributors and a file treemap sized in bytes. No backend, no uploads.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2322d3ee' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%238b5cf6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0b1020; --navy-2:#111832; --navy-3:#0e1430;
+    --indigo:#6366f1; --violet:#8b5cf6; --cyan:#22d3ee;
+    --text:#e8edff; --muted:#a4b0d4; --line:rgba(255,255,255,.1);
+    --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+    --grad:linear-gradient(120deg,var(--cyan),var(--violet) 55%,var(--indigo));
+    --radius:18px; --maxw:1120px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--navy); color:var(--text);
+    font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:var(--cyan); text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  :focus-visible{outline:3px solid var(--cyan); outline-offset:3px; border-radius:6px}
+  .wrap{width:min(100% - 40px,var(--maxw)); margin-inline:auto}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  .skip{position:absolute; left:-999px; top:0; background:var(--cyan); color:#04121a; padding:10px 16px; z-index:100; border-radius:0 0 8px 0; font-weight:700}
+  .skip:focus{left:0}
+
+  /* decorative background */
+  .bg{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0}
+  .bg::before{content:""; position:absolute; inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px; mask-image:linear-gradient(to bottom,#000,transparent 75%); opacity:.25}
+  .orb{position:absolute; border-radius:50%; filter:blur(90px); opacity:.35}
+  .orb.a{width:420px; height:420px; background:var(--indigo); top:-120px; left:-80px}
+  .orb.b{width:380px; height:380px; background:var(--cyan); top:60px; right:-100px; opacity:.22}
+  .orb.c{width:320px; height:320px; background:var(--violet); top:520px; left:38%; opacity:.16}
+
+  header.nav{position:relative; z-index:10; border-bottom:1px solid var(--line); backdrop-filter:blur(10px)}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:68px}
+  .brand{display:flex; align-items:center; gap:10px; color:var(--text); font-weight:800; font-size:1.1rem; letter-spacing:.2px}
+  .brand:hover{text-decoration:none}
+  .brand .mark{width:32px; height:32px; border-radius:9px; background:var(--grad); display:grid; place-items:center; font-size:1rem; box-shadow:0 0 24px rgba(99,102,241,.5)}
+  .brand-tag{font-size:.68rem; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:var(--cyan); border:1px solid rgba(34,211,238,.35); border-radius:999px; padding:1px 8px}
+  .nav-links{display:flex; gap:22px; flex-wrap:wrap; align-items:center; font-size:.92rem; color:var(--muted)}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--text); text-decoration:none}
+  .btn-ghost{border:1px solid var(--line); padding:8px 14px; border-radius:10px; color:var(--text)!important}
+
+  section{position:relative; z-index:1}
+  .hero{padding:72px 0 46px; text-align:center}
+  .pill{display:inline-block; padding:6px 14px; border:1px solid var(--line); background:var(--surface); border-radius:999px; font-size:.8rem; color:var(--muted); margin-bottom:22px}
+  .pill b{color:var(--cyan); font-weight:700}
+  .hero h1{font-size:clamp(2.2rem,6vw,4rem); line-height:1.08; margin:0 0 18px; font-weight:850; letter-spacing:-2px}
+  .hero h1 .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p.lead{max-width:720px; margin:0 auto 28px; color:var(--muted); font-size:clamp(1rem,2.2vw,1.14rem)}
+  .hero code{color:var(--text); background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.88em}
+
+  .search{display:flex; align-items:center; gap:8px; max-width:720px; margin:0 auto 14px; background:var(--navy-2); border:1px solid var(--line); border-radius:14px; padding:8px; text-align:left}
+  .search:focus-within{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+  .search-ico{color:var(--cyan); font-size:1.3rem; padding-left:10px; line-height:1}
+  .search input{flex:1; min-width:0; background:transparent; border:0; color:var(--text); font:inherit; padding:10px 6px; outline:none}
+  .search input::placeholder{color:#67739a}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 20px; border-radius:11px; font-weight:700; font-size:.95rem; border:0; cursor:pointer; transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
+  .btn:hover{text-decoration:none; transform:translateY(-2px)}
+  .btn:disabled{opacity:.6; cursor:progress; transform:none}
+  .btn-primary{background:var(--grad); color:#08101f; box-shadow:0 10px 28px rgba(99,102,241,.3)}
+  .chips{display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
+  .chip{background:var(--surface); border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:6px 12px; font-size:.8rem; cursor:pointer; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .chip:hover{color:var(--text); border-color:var(--cyan); background:var(--surface-2)}
+  .status{max-width:760px; margin:18px auto 0; padding:11px 16px; border-radius:12px; background:var(--surface); border:1px solid var(--line); color:var(--muted); font-size:.88rem; display:flex; align-items:center; justify-content:center; gap:10px; text-align:left}
+  .status[hidden]{display:none}
+  .status.loading::before{content:""; width:14px; height:14px; flex:none; border:2px solid rgba(34,211,238,.3); border-top-color:var(--cyan); border-radius:50%; animation:spin .8s linear infinite}
+  .status.error{border-color:rgba(248,113,113,.45); background:rgba(248,113,113,.08); color:#ffc9c9}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .sec{padding:40px 0}
+  .eyebrow{text-transform:uppercase; letter-spacing:2px; font-size:.72rem; font-weight:800; color:var(--cyan); margin:0 0 8px}
+  h2.title{font-size:clamp(1.7rem,4vw,2.4rem); margin:0 0 12px; letter-spacing:-1px}
+  .sub{color:var(--muted); max-width:680px; margin:0 auto 40px}
+
+  .cta-band{background:linear-gradient(120deg,rgba(99,102,241,.15),rgba(34,211,238,.06)); border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; display:grid; grid-template-columns:1.15fr .85fr; gap:24px; align-items:center}
+  .cta-band h2{font-size:1.22rem; margin:0 0 8px; letter-spacing:-.4px}
+  .cta-band p{margin:0; color:var(--muted); font-size:.9rem}
+  .cta-band strong{color:var(--text)}
+  .install{display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:var(--navy-2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:.83rem; color:var(--muted)}
+  .install code{color:var(--text); font-size:.82rem; flex:1 1 240px; overflow-x:auto; white-space:nowrap; padding-bottom:2px}
+  .install .prompt{color:var(--cyan)}
+  .copy{border:1px solid var(--line); background:var(--surface); color:var(--muted); border-radius:8px; padding:7px 11px; cursor:pointer; font-size:.78rem; flex:none}
+  .copy:hover{color:var(--text); border-color:var(--cyan)}
+
+  #results{padding:16px 0 70px}
+  .repo-card{background:linear-gradient(140deg,rgba(99,102,241,.13),rgba(34,211,238,.05)); border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; margin-bottom:18px}
+  .repo-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px 18px; flex-wrap:wrap}
+  .repo-name{font-size:clamp(1.3rem,3vw,1.8rem); margin:0; letter-spacing:-.5px; line-height:1.25}
+  .repo-name a{color:var(--text)}
+  .repo-name a:hover{color:var(--cyan)}
+  .repo-desc{color:var(--muted); margin:8px 0 18px; max-width:800px; font-size:.94rem}
+  .stats{display:flex; gap:10px; flex-wrap:wrap}
+  .stat{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:9px 14px; min-width:98px}
+  .stat b{display:block; font-size:1.12rem; color:var(--text); line-height:1.3; font-variant-numeric:tabular-nums}
+  .stat span{font-size:.68rem; text-transform:uppercase; letter-spacing:1px; color:var(--muted)}
+  .branch-chip{align-self:center; border:1px solid rgba(34,211,238,.3); border-radius:999px; padding:5px 12px; font-size:.78rem; color:var(--cyan); background:rgba(34,211,238,.07); white-space:nowrap}
+  .branch-chip b{font-weight:700}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px}
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; min-width:0}
+  .panel.wide{grid-column:1/-1}
+  .panel h2{font-size:1.05rem; margin:0 0 3px; display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+  .panel .hint{color:var(--muted); font-size:.8rem; margin:0 0 18px}
+  .tag{font-size:.62rem; letter-spacing:1px; font-weight:800; color:var(--cyan); border:1px solid rgba(34,211,238,.35); border-radius:5px; padding:1px 6px; text-transform:uppercase}
+  .empty{padding:20px 8px; text-align:center; color:var(--muted); font-size:.86rem}
+  .note{margin-top:14px; border-left:3px solid var(--cyan); background:var(--surface-2); border-radius:0 8px 8px 0; padding:9px 12px; color:var(--muted); font-size:.8rem}
+  .note[hidden]{display:none}
+
+  .lang-row{display:grid; grid-template-columns:126px 1fr 104px; gap:12px; align-items:center; margin-bottom:11px; font-size:.84rem}
+  .lang-name{display:flex; align-items:center; gap:8px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .swatch{width:10px; height:10px; border-radius:3px; flex:none}
+  .bar{height:8px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden}
+  .bar i{display:block; height:100%; border-radius:99px}
+  .lang-num{text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .lang-num b{color:var(--text); font-weight:700}
+
+  .chart{width:100%; height:auto; display:block}
+  .chart-cap{display:flex; justify-content:space-between; gap:10px; color:var(--muted); font-size:.76rem; margin-top:6px; flex-wrap:wrap}
+
+  .contrib{display:grid; grid-template-columns:repeat(auto-fill,minmax(205px,1fr)); gap:10px}
+  .contrib-item{display:flex; align-items:center; gap:10px; min-width:0; padding:9px 10px; background:var(--surface-2); border:1px solid var(--line); border-radius:12px}
+  .av{width:36px; height:36px; border-radius:10px; background:var(--grad); color:#08101f; font-weight:850; font-size:.75rem; display:grid; place-items:center; flex:none}
+  .contrib-item .who{min-width:0; flex:1}
+  .contrib-item a{display:block; font-size:.84rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .contrib-item small{display:block; color:var(--muted); font-size:.74rem; line-height:1.3}
+
+  .map-wrap{position:relative; height:400px; background:var(--navy-2); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  .cell{position:absolute; border:1px solid rgba(7,12,26,.75); border-radius:4px; padding:4px 6px; overflow:hidden; text-align:left; cursor:default; font-size:.68rem; font-weight:750; line-height:1.2; transition:filter .12s ease}
+  .cell:hover,.cell:focus-visible{filter:brightness(1.2); z-index:3; outline:2px solid var(--cyan); outline-offset:-2px}
+  .cell span{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .tip{position:absolute; z-index:10; max-width:340px; background:#050914; border:1px solid var(--cyan); border-radius:10px; padding:8px 11px; color:var(--text); font-size:.78rem; line-height:1.5; box-shadow:0 12px 30px rgba(0,0,0,.55); transform:translate(-50%,-100%); pointer-events:none; overflow-wrap:anywhere}
+  .tip[hidden]{display:none}
+  .tip b{color:var(--cyan)}
+
+  footer{border-top:1px solid var(--line); padding:34px 0; color:var(--muted); font-size:.88rem; position:relative; z-index:1}
+  .foot-in{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:center}
+  .foot-links{display:flex; gap:18px; flex-wrap:wrap}
+  .foot-links a{color:var(--muted)}
+  .foot-links a:hover{color:var(--text)}
+
+  @media(max-width:760px){
+    .hero{padding:54px 0 38px}
+    .cta-band{grid-template-columns:1fr}
+    .nav-links a:not(.btn-ghost){display:none}
+    .search{flex-wrap:wrap}
+    .search input{flex-basis:160px}
+    .lang-row{grid-template-columns:96px 1fr; gap:6px 10px}
+    .lang-num{grid-column:2; text-align:left}
+    .map-wrap{height:340px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important; transition:none!important; animation:none!important}
+    .status.loading::before{animation:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bg" aria-hidden="true">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="mark">◉</span> GitScope <span class="brand-tag">Online</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Docs home</a>
+      <a href="#cli">Full CLI</a>
+      <a class="btn-ghost" href="https://github.com/Feynman-13/gitscope">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <span class="pill"><b>Browser only</b> · Public GitHub API · No backend</span>
+      <h1>Any public repo,<br><span class="grad">at a glance.</span></h1>
+      <p class="lead">Enter an <code>owner/repo</code> and get a quick look: languages, weekly activity, top contributors, and a file treemap sized in bytes. Nothing is uploaded — your browser talks to GitHub directly.</p>
+      <form id="repo-form" class="search" novalidate>
+        <label class="sr-only" for="repo-input">GitHub repository in owner/repo format</label>
+        <span class="search-ico" aria-hidden="true">⌕</span>
+        <input id="repo-input" name="repo" type="text" placeholder="facebook/react" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="repo-help">
+        <button id="generate" class="btn btn-primary" type="submit"><span id="btn-text">Generate →</span></button>
+      </form>
+      <p id="repo-help" class="sr-only">Type an owner slash repository name, or choose one of the examples below.</p>
+      <div class="chips" role="group" aria-label="Example repositories">
+        <button class="chip" type="button" data-repo="facebook/react">facebook/react</button>
+        <button class="chip" type="button" data-repo="sindresorhus/awesome">sindresorhus/awesome</button>
+        <button class="chip" type="button" data-repo="vercel/next.js">vercel/next.js</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <section class="sec" id="cli">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <p class="eyebrow">Want the whole picture?</p>
+          <h2>Run the full GitScope CLI locally</h2>
+          <p>This quick look uses the public GitHub API: rectangle sizes are <strong>BYTES</strong>, and it deliberately skips hotspots, churn, search, and dependency hints. The local CLI reads your own git history, adds all of that, and works completely offline — nothing leaves your disk.</p>
+        </div>
+        <div class="install" role="group" aria-label="Command to clone and run GitScope locally">
+          <code><span class="prompt">$</span> <span id="cli-command">git clone https://github.com/Feynman-13/gitscope.git &amp;&amp; cd gitscope &amp;&amp; node bin/gitscope.js . -o report.html --open</span></code>
+          <button class="copy" type="button" id="copy-cli" data-copy="git clone https://github.com/Feynman-13/gitscope.git &amp;&amp; cd gitscope &amp;&amp; node bin/gitscope.js . -o report.html --open" aria-label="Copy the command to clone and run GitScope">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" hidden aria-label="Repository quick look">
+    <div class="wrap">
+      <article class="repo-card" id="repo-card"></article>
+      <div class="grid">
+        <article class="panel">
+          <h2>Language breakdown <span class="tag">BYTES</span></h2>
+          <p class="hint">Percentages are computed from GitHub's byte counts, not from file numbers.</p>
+          <div id="lang-body"></div>
+        </article>
+        <article class="panel">
+          <h2>Commit activity <span class="tag">52 WEEKS</span></h2>
+          <p class="hint">Commits per week from GitHub's public participation statistics.</p>
+          <div id="activity-body"></div>
+        </article>
+        <article class="panel">
+          <h2>Top contributors</h2>
+          <p class="hint">Up to 12 contributors returned by the public API, by contributions.</p>
+          <div id="contrib-body"></div>
+        </article>
+        <article class="panel wide">
+          <h2>File treemap <span class="tag">BYTES</span></h2>
+          <p class="hint">Rectangle area = file size in BYTES. Colors follow file extensions; unrecognized extensions are gray. Hover or tab through the blocks to inspect a path.</p>
+          <div class="map-wrap" id="map-wrap" role="group" aria-label="File treemap sized by file bytes and colored by extension language">
+            <div class="tip" id="tip" role="tooltip" hidden></div>
+          </div>
+          <div class="note" id="map-note" hidden></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><strong style="color:var(--text)">Made with GitScope</strong> — repo quick look, entirely in your browser.</div>
+    <div class="foot-links">
+      <a href="index.html">Docs home</a>
+      <a href="https://github.com/Feynman-13/gitscope">Repository ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var API_ROOT = 'https://api.github.com';
+  var MAX_FILES = 250;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  var form = document.getElementById('repo-form');
+  var input = document.getElementById('repo-input');
+  var btn = document.getElementById('generate');
+  var btnText = document.getElementById('btn-text');
+  var statusEl = document.getElementById('status');
+  var results = document.getElementById('results');
+  var repoCard = document.getElementById('repo-card');
+  var langBody = document.getElementById('lang-body');
+  var activityBody = document.getElementById('activity-body');
+  var contribBody = document.getElementById('contrib-body');
+  var mapWrap = document.getElementById('map-wrap');
+  var tip = document.getElementById('tip');
+  var mapNote = document.getElementById('map-note');
+
+  // Small extension -> language map for treemap colors. Unknown extensions stay gray.
+  var EXT_LANG = {
+    js:'JavaScript', mjs:'JavaScript', cjs:'JavaScript', jsx:'JavaScript',
+    ts:'TypeScript', tsx:'TypeScript', mts:'TypeScript', cts:'TypeScript',
+    py:'Python', pyw:'Python', ipynb:'Python',
+    rs:'Rust', go:'Go', java:'Java', kt:'Kotlin', kts:'Kotlin',
+    c:'C', h:'C', cc:'C++', cpp:'C++', cxx:'C++', hpp:'C++', hh:'C++',
+    cs:'C#', rb:'Ruby', php:'PHP', swift:'Swift', dart:'Dart', scala:'Scala',
+    html:'HTML', htm:'HTML', css:'CSS', scss:'CSS', sass:'CSS', less:'CSS',
+    vue:'Vue', svelte:'Svelte', json:'JSON', yaml:'YAML', yml:'YAML',
+    md:'Markdown', markdown:'Markdown', sh:'Shell', bash:'Shell', zsh:'Shell',
+    sql:'SQL', r:'R', lua:'Lua', zig:'Zig', ex:'Elixir', exs:'Elixir',
+    toml:'TOML', xml:'XML', svg:'SVG', ps1:'PowerShell', bat:'Batchfile', dockerfile:'Dockerfile'
+  };
+  var LANG_COLOR = {
+    JavaScript:'#f1e05a', TypeScript:'#3178c6', Python:'#3572A5', Rust:'#dea584',
+    Go:'#00ADD8', Java:'#b07219', Kotlin:'#A97BFF', C:'#8b98ad',
+    'C++':'#f34b7d', 'C#':'#178600', Ruby:'#701516', PHP:'#4F5D95',
+    Swift:'#F05138', Dart:'#00B4AB', Scala:'#c22d40', HTML:'#e34c26',
+    CSS:'#a855f7', Vue:'#41b883', Svelte:'#ff3e00', JSON:'#8b5cf6',
+    YAML:'#22d3ee', Markdown:'#6366f1', Shell:'#89e051', SQL:'#e38c00',
+    R:'#198CE7', Lua:'#8b98ad', Zig:'#ec915c', Elixir:'#6e4a7e',
+    TOML:'#9c4221', XML:'#0060ac', SVG:'#ffb13b', PowerShell:'#5391fe',
+    Batchfile:'#c1f12e', Dockerfile:'#384d54'
+  };
+  var FALLBACK_COLORS = ['#6366f1','#8b5cf6','#22d3ee','#4ade80','#f1e05a','#f472b6'];
+  var UNKNOWN_COLOR = '#64748b';
+
+  function node(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function fmt(n) { return (typeof n === 'number' && isFinite(n) ? n : 0).toLocaleString('en-US'); }
+  function fmtBytes(n) {
+    n = typeof n === 'number' && isFinite(n) ? n : 0;
+    if (n < 1024) return fmt(n) + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KiB';
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MiB';
+    return (n / 1073741824).toFixed(2) + ' GiB';
+  }
+  function colorFor(lang, index) {
+    if (!lang) return UNKNOWN_COLOR;
+    return LANG_COLOR[lang] || FALLBACK_COLORS[(index || 0) % FALLBACK_COLORS.length];
+  }
+  function inkFor(hex) {
+    var h = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!h) return '#f8faff';
+    var v = parseInt(h[1], 16);
+    var lum = (0.299 * ((v >> 16) & 255) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) / 255;
+    return lum > 0.58 ? '#08101f' : '#f8faff';
+  }
+  function langFromPath(path) {
+    var name = String(path || '').split('/').pop().toLowerCase();
+    if (name === 'dockerfile') return 'Dockerfile';
+    var dot = name.lastIndexOf('.');
+    if (dot < 1) return 'Unknown';
+    return EXT_LANG[name.slice(dot + 1)] || 'Unknown';
+  }
+  function normalizeRepo(value) {
+    var s = String(value || '').trim();
+    s = s.replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/^git@github\.com:/i, '');
+    s = s.replace(/[?#].*$/, '').replace(/\/+$/, '').replace(/\.git$/i, '');
+    var m = /^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/.exec(s);
+    if (!m || m[1] === '.' || m[1] === '..' || m[2] === '.' || m[2] === '..') return null;
+    return { owner: m[1], name: m[2], label: m[1] + '/' + m[2] };
+  }
+
+  function setStatus(message, kind) {
+    statusEl.hidden = !message;
+    statusEl.textContent = message || '';
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+    statusEl.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+  }
+  function fail(status, code) {
+    var e = new Error(code);
+    e.status = status;
+    e.code = code;
+    return e;
+  }
+  function api(path) {
+    return fetch(API_ROOT + path, { headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function (res) {
+        if (res.status === 404) throw fail(404, 'notfound');
+        if (res.status === 403 || res.status === 429) throw fail(res.status, 'ratelimit');
+        if (res.status === 202) return null; // GitHub is still computing the statistics
+        if (!res.ok) throw fail(res.status, 'http');
+        return res.json().catch(function () { return null; });
+      })
+      .catch(function (err) {
+        if (err && typeof err.status === 'number' && err.code) throw err;
+        throw fail(0, 'network');
+      });
+  }
+  function soft(path) {
+    return api(path).catch(function (err) {
+      // One missing resource (e.g. an empty repo's tree) must not discard the whole quick look.
+      if (err.status === 0 || err.status === 403 || err.status === 429) throw err;
+      return { __unavailable: true };
+    });
+  }
+  function load(repo) {
+    var base = '/repos/' + encodeURIComponent(repo.owner) + '/' + encodeURIComponent(repo.name);
+    return api(base).then(function (meta) {
+      if (!meta || typeof meta !== 'object') throw fail(0, 'network');
+      var branch = meta.default_branch ? encodeURIComponent(meta.default_branch) : 'HEAD';
+      return Promise.all([
+        soft(base + '/languages'),
+        soft(base + '/git/trees/' + branch + '?recursive=1'),
+        soft(base + '/contributors?per_page=12'),
+        soft(base + '/stats/participation')
+      ]).then(function (parts) {
+        return { meta: meta, languages: parts[0], tree: parts[1], contributors: parts[2], participation: parts[3] };
+      });
+    });
+  }
+  function showError(err, label) {
+    var msg;
+    if (err.status === 404) {
+      msg = 'No public repository found at ' + label + '. Check the owner/repo spelling — private repositories are not visible to this page.';
+    } else if (err.status === 403 || err.status === 429) {
+      msg = 'GitHub’s public API rate limit has been reached (60 requests per hour per IP without a token). This page never asks for a token — please try again later.';
+    } else if (err.status === 0) {
+      msg = 'Could not reach api.github.com. Check your connection and try again.';
+    } else if (typeof err.status === 'number') {
+      msg = 'GitHub could not finish this quick look (HTTP ' + err.status + '). Please try again in a moment.';
+    } else {
+      msg = 'Something went wrong while building the quick look. Please try again.';
+    }
+    setStatus(msg, 'error');
+  }
+  function clearPanels() {
+    repoCard.textContent = '';
+    langBody.textContent = '';
+    activityBody.textContent = '';
+    contribBody.textContent = '';
+    mapWrap.querySelectorAll('.cell, .empty').forEach(function (c) { c.remove(); });
+    tip.hidden = true;
+    mapNote.hidden = true;
+    mapNote.textContent = '';
+  }
+
+  var seq = 0;
+  function start(raw) {
+    var repo = normalizeRepo(raw);
+    if (!repo) {
+      setStatus('Enter a repository as owner/repo — for example, facebook/react.', 'error');
+      input.focus();
+      return;
+    }
+    var mine = ++seq;
+    results.hidden = true;
+    clearPanels();
+    input.value = repo.label;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btnText.textContent = 'Loading…';
+    setStatus('Fetching public data from GitHub…', 'loading');
+    load(repo).then(function (data) {
+      if (mine !== seq) return;
+      renderAll(data, repo);
+      statusEl.hidden = true;
+    }).catch(function (err) {
+      if (mine !== seq) return;
+      showError(err, repo.label);
+    }).then(function () {
+      if (mine !== seq) return;
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btnText.textContent = 'Generate →';
+    });
+  }
+
+  var lastTree = null;
+
+  function renderAll(data, repo) {
+    results.hidden = false; // reveal first so the treemap can measure its real width
+    renderHeader(data.meta, repo);
+    renderLanguages(data.languages);
+    renderActivity(data.participation);
+    renderContributors(data.contributors);
+    renderTreemap(data.tree);
+  }
+
+  function renderHeader(meta, repo) {
+    var top = node('div', 'repo-top');
+    var left = node('div');
+    var h = node('h2', 'repo-name');
+    var a = node('a', null, meta.full_name || repo.label);
+    a.href = meta.html_url || ('https://github.com/' + repo.label);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    h.appendChild(a);
+    left.appendChild(h);
+    left.appendChild(node('p', 'repo-desc', meta.description || 'No description provided for this repository.'));
+
+    var stats = node('div', 'stats');
+    [['Stars', meta.stargazers_count], ['Forks', meta.forks_count], ['Open issues', meta.open_issues_count]].forEach(function (pair) {
+      var s = node('div', 'stat');
+      s.appendChild(node('b', null, fmt(pair[1])));
+      s.appendChild(node('span', null, pair[0]));
+      stats.appendChild(s);
+    });
+    left.appendChild(stats);
+    top.appendChild(left);
+
+    var branch = node('div', 'branch-chip');
+    branch.appendChild(document.createTextNode('default branch: '));
+    branch.appendChild(node('b', null, meta.default_branch || 'unknown'));
+    top.appendChild(branch);
+    repoCard.appendChild(top);
+
+    if (meta.size === 0) {
+      repoCard.appendChild(node('p', 'note', 'This repository appears empty — there are no files or commits to map yet.'));
+    }
+  }
+
+  function renderLanguages(langs) {
+    if (!langs || langs.__unavailable) {
+      langBody.appendChild(node('p', 'empty', 'Language data is unavailable for this repository.'));
+      return;
+    }
+    var entries = Object.keys(langs).map(function (k) {
+      return { name: k, bytes: Number(langs[k]) || 0 };
+    }).filter(function (e) { return e.bytes > 0; }).sort(function (a, b) { return b.bytes - a.bytes; });
+    if (!entries.length) {
+      langBody.appendChild(node('p', 'empty', 'No language data — this repository may be empty or contain only unrecognized files.'));
+      return;
+    }
+    var total = entries.reduce(function (sum, e) { return sum + e.bytes; }, 0);
+    entries.slice(0, 12).forEach(function (e, i) {
+      var color = colorFor(e.name, i);
+      var pctValue = e.bytes / total * 100;
+      var pctText = pctValue.toFixed(1) + '%';
+      var row = node('div', 'lang-row');
+
+      var name = node('div', 'lang-name');
+      var sw = node('span', 'swatch');
+      sw.setAttribute('aria-hidden', 'true');
+      sw.style.background = color;
+      name.appendChild(sw);
+      name.appendChild(node('span', null, e.name));
+      row.appendChild(name);
+
+      var bar = node('div', 'bar');
+      bar.setAttribute('aria-hidden', 'true');
+      var fill = node('i');
+      fill.style.width = Math.max(0.5, Math.min(100, pctValue)) + '%';
+      fill.style.background = color;
+      bar.appendChild(fill);
+      row.appendChild(bar);
+
+      var num = node('div', 'lang-num');
+      num.appendChild(node('b', null, pctText));
+      num.appendChild(document.createTextNode(' · ' + fmtBytes(e.bytes)));
+      row.appendChild(num);
+      langBody.appendChild(row);
+    });
+    if (entries.length > 12) {
+      langBody.appendChild(node('p', 'note', 'Showing the 12 most-used languages; ' + (entries.length - 12) + ' more are not listed.'));
+    }
+  }
+
+  function svgEl(tag, attrs) {
+    var e = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    return e;
+  }
+
+  function renderActivity(stats) {
+    var all = stats && !stats.__unavailable && stats.all && Array.isArray(stats.all) ? stats.all : null;
+    if (!all || !all.length) {
+      activityBody.appendChild(node('p', 'empty', stats && stats.__unavailable
+        ? 'Activity statistics are unavailable for this repository right now.'
+        : 'GitHub is still computing the activity statistics for this repository — try again in a minute.'));
+      return;
+    }
+    var weeks = all.slice(-52).map(function (v) { return Number(v) || 0; });
+    var max = Math.max.apply(null, weeks.concat([1]));
+    var W = 720, H = 190, padL = 30, padR = 8, padT = 10, padB = 24;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var svg = svgEl('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+      'aria-label': 'Weekly commits over the last ' + weeks.length + ' weeks; busiest week had ' + fmt(max) + ' commits.' });
+    var defs = svgEl('defs');
+    var grad = svgEl('linearGradient', { id: 'actGrad', x1: '0', y1: '0', x2: '0', y2: '1' });
+    grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#22d3ee' }));
+    grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#8b5cf6' }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH * g / 4;
+      svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: W - padR, y2: gy,
+        stroke: 'rgba(255,255,255,.09)', 'stroke-width': '1' }));
+      var lbl = svgEl('text', { x: padL - 7, y: gy + 3, fill: '#a4b0d4', 'font-size': '10', 'text-anchor': 'end' });
+      lbl.textContent = String(Math.round(max * (1 - g / 4)));
+      svg.appendChild(lbl);
+    }
+    var slot = plotW / weeks.length;
+    var bw = Math.max(2, slot * 0.68);
+    weeks.forEach(function (v, i) {
+      var bh = v / max * plotH;
+      var rect = svgEl('rect', {
+        x: padL + i * slot + (slot - bw) / 2,
+        y: padT + plotH - bh,
+        width: bw,
+        height: Math.max(v > 0 ? 1 : 0, bh),
+        rx: Math.min(2, bw / 2),
+        fill: 'url(#actGrad)'
+      });
+      var t = svgEl('title');
+      t.textContent = 'Week ' + (i + 1) + ' of ' + weeks.length + ': ' + fmt(v) + ' commits';
+      rect.appendChild(t);
+      svg.appendChild(rect);
+    });
+    activityBody.appendChild(svg);
+    var cap = node('div', 'chart-cap');
+    cap.appendChild(node('span', null, '52 weeks ago'));
+    cap.appendChild(node('span', null, 'Peak: ' + fmt(max) + ' commits/week'));
+    cap.appendChild(node('span', null, 'Now'));
+    activityBody.appendChild(cap);
+  }
+
+  function renderContributors(list) {
+    if (!list || list.__unavailable || !Array.isArray(list) || !list.length) {
+      contribBody.appendChild(node('p', 'empty', 'No contributor data is available for this repository.'));
+      return;
+    }
+    var wrap = node('div', 'contrib');
+    list.slice(0, 12).forEach(function (c) {
+      if (!c || !c.login) return;
+      var item = node('div', 'contrib-item');
+      var initials = String(c.login).replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '??';
+      var av = node('div', 'av', initials);
+      av.setAttribute('aria-hidden', 'true');
+      item.appendChild(av);
+      var who = node('div', 'who');
+      var a = node('a', null, c.login);
+      a.href = c.html_url || ('https://github.com/' + encodeURIComponent(c.login));
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      who.appendChild(a);
+      who.appendChild(node('small', null, fmt(c.contributions) + ' contributions'));
+      item.appendChild(who);
+      wrap.appendChild(item);
+    });
+    contribBody.appendChild(wrap.childNodes.length ? wrap : node('p', 'empty', 'No contributor data is available for this repository.'));
+  }
+
+  // Squarified treemap: area is proportional to file byte count.
+  function worstRatio(row, shortSide) {
+    var sum = 0, max = 0, min = Infinity;
+    row.forEach(function (a) { sum += a; if (a > max) max = a; if (a < min) min = a; });
+    var s2 = sum * sum, ss = shortSide * shortSide;
+    return Math.max(ss * max / s2, s2 / (ss * min));
+  }
+  function squarify(items, x, y, w, h, out) {
+    if (!items.length || w <= 0 || h <= 0) return out;
+    var total = items.reduce(function (s, it) { return s + it.size; }, 0);
+    if (total <= 0) return out;
+    var scale = w * h / total;
+    var areas = items.map(function (it) { return Math.max(it.size * scale, 0.000001); });
+    var i = 0;
+    while (i < items.length) {
+      var shortSide = Math.min(w, h);
+      var start = i;
+      var row = [areas[i++]];
+      while (i < items.length) {
+        var next = row.concat([areas[i]]);
+        if (worstRatio(next, shortSide) > worstRatio(row, shortSide)) break;
+        row = next;
+        i++;
+      }
+      var sum = row.reduce(function (a, b) { return a + b; }, 0);
+      if (w >= h) {
+        var colW = Math.min(w, sum / h);
+        if (!(colW > 0)) break;
+        var yy = y;
+        row.forEach(function (area, idx) {
+          var hh = idx === row.length - 1 ? (y + h - yy) : Math.min(y + h - yy, area / colW);
+          out.push({ it: items[start + idx], x: x, y: yy, w: colW, h: Math.max(0, hh) });
+          yy += hh;
+        });
+        x += colW; w -= colW;
+      } else {
+        var rowH = Math.min(h, sum / w);
+        if (!(rowH > 0)) break;
+        var xx = x;
+        row.forEach(function (area, idx) {
+          var ww = idx === row.length - 1 ? (x + w - xx) : Math.min(x + w - xx, area / rowH);
+          out.push({ it: items[start + idx], x: xx, y: y, w: Math.max(0, ww), h: rowH });
+          xx += ww;
+        });
+        y += rowH; h -= rowH;
+      }
+    }
+    return out;
+  }
+
+  function hideTip() { tip.hidden = true; }
+  function positionTip(cx, cy) {
+    if (tip.hidden) return;
+    var box = mapWrap.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = Math.max(tw / 2 + 6, Math.min(cx - box.left, box.width - tw / 2 - 6));
+    var y = cy - box.top - 10;
+    if (y < th + 6) y = cy - box.top + th + 20;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+  function showTip(it, cx, cy) {
+    tip.textContent = '';
+    tip.appendChild(node('b', null, it.path));
+    tip.appendChild(document.createTextNode(' · ' + fmt(it.size) + ' bytes (' + fmtBytes(it.size) + ') · ' + it.lang));
+    tip.hidden = false;
+    positionTip(cx, cy);
+  }
+
+  function renderTreemap(tree) {
+    hideTip();
+    mapWrap.querySelectorAll('.cell, .empty').forEach(function (c) { c.remove(); });
+    mapNote.hidden = true;
+    if (!tree || tree.__unavailable || !tree.tree || !tree.tree.length) {
+      lastTree = null;
+      mapWrap.appendChild(node('p', 'empty', 'No file tree is available — this repository may be empty, or its default branch could not be read.'));
+      return;
+    }
+    var files = tree.tree.filter(function (e) {
+      return e && e.type === 'blob' && typeof e.size === 'number' && e.size > 0;
+    }).sort(function (a, b) { return b.size - a.size; });
+    if (!files.length) {
+      lastTree = null;
+      mapWrap.appendChild(node('p', 'empty', 'No files with a measurable byte size were returned for this repository.'));
+      return;
+    }
+    lastTree = tree;
+    var chosen = files.slice(0, MAX_FILES).map(function (e) {
+      return { path: e.path, size: e.size, lang: langFromPath(e.path) };
+    });
+    var notes = [];
+    if (files.length > MAX_FILES) {
+      notes.push('Showing the ' + fmt(MAX_FILES) + ' largest files by bytes out of ' + fmt(files.length) + ' returned in this tree.');
+    }
+    if (tree.truncated) {
+      notes.push('GitHub marked this tree as truncated — some files are missing, so this map is incomplete.');
+    }
+    if (notes.length) {
+      mapNote.textContent = notes.join(' ');
+      mapNote.hidden = false;
+    }
+    var w = Math.max(1, mapWrap.clientWidth);
+    var h = Math.max(1, mapWrap.clientHeight);
+    var rects = squarify(chosen, 0, 0, w, h, []);
+    rects.forEach(function (r) {
+      var it = r.it;
+      var color = it.lang === 'Unknown' ? UNKNOWN_COLOR : colorFor(it.lang, 0);
+      var cell = node('button', 'cell');
+      cell.type = 'button';
+      cell.style.left = Math.round(r.x) + 'px';
+      cell.style.top = Math.round(r.y) + 'px';
+      cell.style.width = Math.max(1, Math.round(r.w)) + 'px';
+      cell.style.height = Math.max(1, Math.round(r.h)) + 'px';
+      cell.style.background = color;
+      cell.style.color = inkFor(color);
+      if (r.w > 52 && r.h > 22) cell.appendChild(node('span', null, it.path.split('/').pop()));
+      var info = it.path + ' — ' + fmt(it.size) + ' bytes (' + fmtBytes(it.size) + ') — ' + it.lang;
+      cell.setAttribute('aria-label', info);
+      cell.title = info;
+      cell.addEventListener('mouseenter', function () {
+        var box = cell.getBoundingClientRect();
+        showTip(it, box.left + box.width / 2, box.top + Math.min(box.height / 2, 14));
+      });
+      cell.addEventListener('mousemove', function (ev) { positionTip(ev.clientX, ev.clientY); });
+      cell.addEventListener('mouseleave', hideTip);
+      cell.addEventListener('focus', function () {
+        var box = cell.getBoundingClientRect();
+        showTip(it, box.left + box.width / 2, box.top + Math.min(box.height / 2, 14));
+      });
+      cell.addEventListener('blur', hideTip);
+      mapWrap.appendChild(cell);
+    });
+  }
+
+  function copyText(text, button) {
+    function done() {
+      var old = button.textContent;
+      button.textContent = 'Copied!';
+      setTimeout(function () { button.textContent = old; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) { /* clipboard unavailable */ }
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    start(input.value);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (chip) {
+    chip.addEventListener('click', function () { start(chip.getAttribute('data-repo') || ''); });
+  });
+  var copyBtn = document.getElementById('copy-cli');
+  copyBtn.addEventListener('click', function () { copyText(copyBtn.getAttribute('data-copy') || '', copyBtn); });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (results.hidden || !lastTree) return;
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { renderTreemap(lastTree); }, 180);
+  });
+
+})();
+</script>
+</body>
+</html>
