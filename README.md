@@ -61,11 +61,18 @@ GitScope also handles the awkward cases: empty repos, directories that aren't gi
 | `--theme` | `dark\|light` | `dark` | Starting theme of the report |
 | `--since` | `<days>` | `90` | Look-back window (in days) for hotspots |
 | `--max-files` | `<n>` | `5000` | Cap the number of files analyzed in huge repos |
+| `--exclude` | `<glob>` | — | Skip paths matching a glob; repeat the flag for several patterns |
 | `--open` | — | off | Open the finished report in your default browser |
 | `-h`, `--help` | — | — | Print usage and exit |
 | `-v`, `--version` | — | — | Print the version and exit |
 
 Exit codes: `0` success, `1` usage error, `2` analysis error — friendly for scripting and CI.
+
+Excluded paths stay out of the file list, the treemap, the hotspots and every count. A pattern without a `/` matches at any depth, so `node_modules` also skips everything inside it, and a pattern with a `/` is matched against the whole path from the repository root. Within a pattern `*` matches inside one path segment, `**` across segments, and `?` a single character.
+
+```bash
+node bin/gitscope.js . --exclude node_modules --exclude "dist/**" --exclude "*.lock"
+```
 
 ## What you get
 

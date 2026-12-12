@@ -19,6 +19,8 @@ are work in progress and may change before release.
   own map in CI with `uses: Feynman-13/gitscope@v1`.
 - A small embeddable badge (`assets/badge.svg`) for READMEs.
 - A published sample report of GitScope mapping its own repository.
+- Repeatable `--exclude <glob>` flag to keep vendor, generated and lockfile
+  paths out of the report.
 
 ## [1.0.1] - 2026-12-12
 
